@@ -272,16 +272,34 @@ When `POSTGRES_HOST` is not set (or `USE_SQLITE=true` / `DB_ENGINE=sqlite`), Dja
 
 ```bash
 cd backend
+
+# 1. Create and activate a virtual environment (first time only to create)
 python -m venv .venv
 # Windows PowerShell: .\.venv\Scripts\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
+# macOS/Linux:        source .venv/bin/activate
+
+# 2. Install Python dependencies (first time only)
 pip install -r requirements.txt
 
+# 3. Apply migrations and seed demo data
 python manage.py migrate
 python manage.py seed_demo
-python manage.py test
-python manage.py runserver 0.0.0.0:8000
+
+# 4. (Optional) Create a superuser for Django Admin (http://127.0.0.1:8000/admin/)
+python manage.py createsuperuser
+python manage.py seed_demo --attach-superusers
+
+# 5. (Optional) Run the automated test suite or manual reminders
+python manage.py test --verbosity=2
+python manage.py send_reminders
+
+# 6. Start the local Django server
+python manage.py runserver 127.0.0.1:8000
 ```
+
+- **Django Admin:** open `http://127.0.0.1:8000/admin/` and log in with your superuser account.
+- **Stop & exit:** press `Ctrl + C` to stop `runserver`, then run `deactivate` to leave the virtual environment.
+- **Reset local DB:** stop the server, delete `backend/db.sqlite3`, and re-run `python manage.py migrate` and `python manage.py seed_demo`.
 
 ### Backend (Docker)
 
